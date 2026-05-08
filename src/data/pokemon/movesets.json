@@ -1,0 +1,13 @@
+{
+  "pikachu": [
+    { "level": 1, "moves": ["thundershock", "growl"] },
+    { "level": 4, "moves": ["tailwhip"] },
+    { "level": 6, "moves": ["quickattack"] },
+    { "level": 10, "moves": ["thunderwave"] }
+  ],
+  "zorua": [
+    { "level": 1, "moves": ["scratch", "leer"] },
+    { "level": 4, "moves": ["torment"] },
+    { "level": 8, "moves": ["honeclaws"] }
+  ]
+}

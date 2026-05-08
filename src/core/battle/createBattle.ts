@@ -1,6 +1,7 @@
 import type { BattleRules, BattleSide, BattleState, TrainerInfo } from './types'
 import type { PokemonInstance } from '../types/pokemon'
 import { makeDefaultRules } from './rules'
+import { calcStats } from '../pokemon/stats'
 
 interface CreateBattleParams {
   player: TrainerInfo
@@ -29,11 +30,13 @@ function makeSide(trainer: TrainerInfo, team: PokemonInstance[]): BattleSide {
     throw new Error('Battle requires at least one Pokemon per side.')
   }
 
+  const stats = calcStats(active.speciesId, active.level)
+
   return {
     trainer,
     active: {
       instance: active,
-      currentHP: 1,
+      currentHP: stats.hp,
       status: null,
       sleepTurns: 0,
       chosenAction: null
