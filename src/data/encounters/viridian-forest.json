@@ -1,0 +1,28 @@
+{
+  "locationId": "viridian-forest",
+  "tables": {
+    "day": {
+      "grass": [
+        { "speciesId": "caterpie", "levelMin": 4, "levelMax": 6, "weight": 35 },
+        { "speciesId": "weedle", "levelMin": 4, "levelMax": 6, "weight": 35 },
+        { "speciesId": "kakuna", "levelMin": 6, "levelMax": 7, "weight": 15 },
+        { "speciesId": "metapod", "levelMin": 6, "levelMax": 7, "weight": 15 }
+      ]
+    },
+    "night": {
+      "grass": [
+        { "speciesId": "caterpie", "levelMin": 4, "levelMax": 6, "weight": 30 },
+        { "speciesId": "weedle", "levelMin": 4, "levelMax": 6, "weight": 30 },
+        { "speciesId": "paras", "levelMin": 5, "levelMax": 7, "weight": 20 },
+        { "speciesId": "zubat", "levelMin": 5, "levelMax": 7, "weight": 20 }
+      ]
+    }
+  },
+  "rare": {
+    "chance": 0.08,
+    "grass": [
+      { "speciesId": "pikachu", "levelMin": 5, "levelMax": 6, "weight": 50 },
+      { "speciesId": "scyther", "levelMin": 6, "levelMax": 7, "weight": 50 }
+    ]
+  }
+}

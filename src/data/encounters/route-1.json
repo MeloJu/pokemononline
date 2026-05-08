@@ -1,0 +1,28 @@
+{
+  "locationId": "route-1",
+  "tables": {
+    "day": {
+      "grass": [
+        { "speciesId": "pidgey", "levelMin": 2, "levelMax": 4, "weight": 40 },
+        { "speciesId": "rattata", "levelMin": 2, "levelMax": 4, "weight": 35 },
+        { "speciesId": "caterpie", "levelMin": 2, "levelMax": 3, "weight": 15 },
+        { "speciesId": "weedle", "levelMin": 2, "levelMax": 3, "weight": 10 }
+      ]
+    },
+    "night": {
+      "grass": [
+        { "speciesId": "rattata", "levelMin": 2, "levelMax": 4, "weight": 45 },
+        { "speciesId": "hoothoot", "levelMin": 2, "levelMax": 3, "weight": 25 },
+        { "speciesId": "spinarak", "levelMin": 2, "levelMax": 3, "weight": 20 },
+        { "speciesId": "pidgey", "levelMin": 2, "levelMax": 4, "weight": 10 }
+      ]
+    }
+  },
+  "rare": {
+    "chance": 0.1,
+    "grass": [
+      { "speciesId": "pikachu", "levelMin": 3, "levelMax": 4, "weight": 60 },
+      { "speciesId": "togepi", "levelMin": 3, "levelMax": 3, "weight": 40 }
+    ]
+  }
+}

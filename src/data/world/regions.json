@@ -1,0 +1,9 @@
+[
+  {
+    "id": "kanto",
+    "name": "Kanto",
+    "description": "A classic region with well-known routes and cities.",
+    "order": 1,
+    "mapAsset": "kanto-placeholder"
+  }
+]

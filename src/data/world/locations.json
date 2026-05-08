@@ -1,0 +1,54 @@
+[
+  {
+    "id": "pallet-town",
+    "regionId": "kanto",
+    "name": "Pallet Town",
+    "type": "city",
+    "description": "Where your journey begins.",
+    "isUnlocked": true
+  },
+  {
+    "id": "route-1",
+    "regionId": "kanto",
+    "name": "Route 1",
+    "type": "route",
+    "description": "A short path filled with early encounters.",
+    "isUnlocked": true
+  },
+  {
+    "id": "viridian-city",
+    "regionId": "kanto",
+    "name": "Viridian City",
+    "type": "city",
+    "description": "A gateway to the forest and the first gym.",
+    "isUnlocked": false,
+    "requires": ["route-1"]
+  },
+  {
+    "id": "route-2",
+    "regionId": "kanto",
+    "name": "Route 2",
+    "type": "route",
+    "description": "Longer grass paths with rarer Pokemon.",
+    "isUnlocked": false,
+    "requires": ["viridian-city"]
+  },
+  {
+    "id": "viridian-forest",
+    "regionId": "kanto",
+    "name": "Viridian Forest",
+    "type": "dungeon",
+    "description": "A dense forest filled with bug-type Pokemon.",
+    "isUnlocked": false,
+    "requires": ["route-2"]
+  },
+  {
+    "id": "route-3",
+    "regionId": "kanto",
+    "name": "Route 3",
+    "type": "route",
+    "description": "A longer route that leads toward the next city.",
+    "isUnlocked": false,
+    "requires": ["viridian-forest"]
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "locationId": "route-3",
+  "tables": {
+    "day": {
+      "grass": [
+        { "speciesId": "spearow", "levelMin": 6, "levelMax": 8, "weight": 30 },
+        { "speciesId": "jigglypuff", "levelMin": 6, "levelMax": 8, "weight": 20 },
+        { "speciesId": "mankey", "levelMin": 6, "levelMax": 8, "weight": 20 },
+        { "speciesId": "nidorino", "levelMin": 7, "levelMax": 9, "weight": 15 },
+        { "speciesId": "nidorina", "levelMin": 7, "levelMax": 9, "weight": 15 }
+      ]
+    },
+    "night": {
+      "grass": [
+        { "speciesId": "jigglypuff", "levelMin": 6, "levelMax": 8, "weight": 30 },
+        { "speciesId": "clefairy", "levelMin": 6, "levelMax": 8, "weight": 20 },
+        { "speciesId": "zubat", "levelMin": 6, "levelMax": 8, "weight": 20 },
+        { "speciesId": "nidorino", "levelMin": 7, "levelMax": 9, "weight": 15 },
+        { "speciesId": "nidorina", "levelMin": 7, "levelMax": 9, "weight": 15 }
+      ]
+    }
+  },
+  "rare": {
+    "chance": 0.1,
+    "grass": [
+      { "speciesId": "abra", "levelMin": 7, "levelMax": 7, "weight": 60 },
+      { "speciesId": "vulpix", "levelMin": 7, "levelMax": 8, "weight": 40 }
+    ]
+  }
+}
