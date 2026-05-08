@@ -1,4 +1,5 @@
 import type { BattleAction, BattleEvent, BattleSide, BattleState, Side } from './types'
+import { calcDamage } from './damage'
 
 function cloneSide(side: BattleSide): BattleSide {
   return {
@@ -41,6 +42,12 @@ export function resolveTurn(
   const ordered = orderActions(playerAction, opponentAction, nextState)
 
   for (const entry of ordered) {
+    if (entry.action.type === 'move') {
+      const moveEvents = resolveMoveAction(nextState, entry.side, entry.action.moveIndex)
+      events.push(...moveEvents)
+      continue
+    }
+
     events.push({
       type: 'message',
       text: `${entry.side} action (${entry.action.type}) resolved.`
@@ -52,6 +59,42 @@ export function resolveTurn(
   nextState.log.push(...events)
 
   return { newState: nextState, events }
+}
+
+function resolveMoveAction(state: BattleState, side: Side, moveIndex: number): BattleEvent[] {
+  const events: BattleEvent[] = []
+  const attackerIndex = side === 'player' ? 0 : 1
+  const defenderIndex = side === 'player' ? 1 : 0
+  const attacker = state.sides[attackerIndex].active
+  const defender = state.sides[defenderIndex].active
+  const moveSlot = attacker.instance.moves[moveIndex]
+
+  if (!moveSlot) {
+    events.push({ type: 'message', text: 'No move available.' })
+    return events
+  }
+
+  if (moveSlot.ppCurrent <= 0) {
+    events.push({ type: 'message', text: 'No PP left for that move.' })
+    return events
+  }
+
+  moveSlot.ppCurrent = Math.max(0, moveSlot.ppCurrent - 1)
+
+  const damage = calcDamage(attacker.instance, defender.instance, moveSlot.moveId)
+  if (damage <= 0) {
+    events.push({ type: 'message', text: 'The move had no effect.' })
+    return events
+  }
+
+  defender.currentHP = Math.max(0, defender.currentHP - damage)
+  events.push({ type: 'damage', side: defenderIndex === 0 ? 'player' : 'opponent', amount: damage, effectiveness: 'neutral' })
+
+  if (defender.currentHP === 0) {
+    events.push({ type: 'faint', side: defenderIndex === 0 ? 'player' : 'opponent' })
+  }
+
+  return events
 }
 
 interface OrderedAction {
