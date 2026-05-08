@@ -9,6 +9,8 @@ import { resolveTurn } from '../../core/battle/resolveTurn'
 import { calcStats } from '../../core/pokemon/stats'
 import type { BattleState, BattleAction } from '../../core/battle/types'
 import { dataService } from '../../core/data/DataService'
+import { applyInteraction, getDayStamp } from '../../core/pokemon/interactions'
+import { useTeamStore } from '../../store/teamStore'
 
 export default function BattleScreen() {
   const navigate = useNavigate()
@@ -31,6 +33,7 @@ export default function BattleScreen() {
   const opponentActive = state.sides[1].active
   const moves = useMoves(playerActive.instance.speciesId, playerActive.instance.level)
   const moveSlots = playerActive.instance.moves
+  const { interactionDayById, updatePokemon } = useTeamStore()
   const playerMaxHp = useMemo(() => calcStats(playerActive.instance.speciesId, playerActive.instance.level).hp, [playerActive.instance])
   const opponentMaxHp = useMemo(() => calcStats(opponentActive.instance.speciesId, opponentActive.instance.level).hp, [opponentActive.instance])
 
@@ -40,6 +43,13 @@ export default function BattleScreen() {
     const opponentAction: BattleAction = { type: 'move', moveIndex: 0, mega: false }
     const result = resolveTurn(state, playerAction, opponentAction)
     setState(result.newState)
+  }
+
+  const handleInteraction = (interaction: 'talk' | 'feed' | 'play' | 'groom') => {
+    const lastDay = interactionDayById[playerActive.instance.uuid] ?? null
+    const result = applyInteraction(playerActive.instance, interaction, { lastInteractionDay: lastDay })
+    const dayStamp = result.updated === playerActive.instance ? lastDay : getDayStamp()
+    updatePokemon(result.updated, dayStamp)
   }
 
   const team = state.sides[0].bench.length > 0
@@ -158,6 +168,16 @@ export default function BattleScreen() {
                 <span>Happiness:</span>
                 <span>{playerActive.instance.happiness}</span>
               </div>
+            </div>
+          </Card>
+
+          <Card className="battle-panel">
+            <h3>Interactions</h3>
+            <div className="interaction-grid">
+              <Button variant="secondary" className="option-button" onClick={() => handleInteraction('talk')}>Talk</Button>
+              <Button variant="secondary" className="option-button" onClick={() => handleInteraction('feed')}>Feed</Button>
+              <Button variant="secondary" className="option-button" onClick={() => handleInteraction('play')}>Play</Button>
+              <Button variant="secondary" className="option-button" onClick={() => handleInteraction('groom')}>Groom</Button>
             </div>
           </Card>
 

@@ -6,6 +6,7 @@ const STORAGE_KEY = 'teamState'
 
 interface TeamState {
   team: PokemonInstance[]
+  interactionDayById: Record<string, number | null>
 }
 
 function loadTeam(): TeamState {
@@ -17,7 +18,7 @@ function loadTeam(): TeamState {
   try {
     return JSON.parse(raw) as TeamState
   } catch {
-    return { team: [] }
+    return { team: [], interactionDayById: {} }
   }
 }
 
@@ -34,16 +35,28 @@ export function useTeamStore() {
 
   const setStarter = (speciesId: string, level = 5) => {
     const starter = createPokemonInstance({ speciesId, level })
-    setState({ team: [starter] })
+    setState({ team: [starter], interactionDayById: {} })
   }
 
   const clearTeam = () => {
-    setState({ team: [] })
+    setState({ team: [], interactionDayById: {} })
+  }
+
+  const updatePokemon = (updated: PokemonInstance, lastInteractionDay: number | null) => {
+    setState((prev) => ({
+      team: prev.team.map((pokemon) => (pokemon.uuid === updated.uuid ? updated : pokemon)),
+      interactionDayById: {
+        ...prev.interactionDayById,
+        [updated.uuid]: lastInteractionDay
+      }
+    }))
   }
 
   return {
     team: state.team,
+    interactionDayById: state.interactionDayById,
     setStarter,
-    clearTeam
+    clearTeam,
+    updatePokemon
   }
 }
