@@ -8,6 +8,7 @@ import { useBattleMock } from '../../hooks/useBattleMock'
 import { resolveTurn } from '../../core/battle/resolveTurn'
 import { calcStats } from '../../core/pokemon/stats'
 import type { BattleState, BattleAction } from '../../core/battle/types'
+import { dataService } from '../../core/data/DataService'
 
 export default function BattleScreen() {
   const navigate = useNavigate()
@@ -41,14 +42,9 @@ export default function BattleScreen() {
     setState(result.newState)
   }
 
-  const team = [
-    { name: 'Pikachu', hp: 35, maxHp: 35, status: 'Active' },
-    { name: 'Charizard', hp: 78, maxHp: 78, status: null },
-    { name: 'Blastoise', hp: 79, maxHp: 79, status: null },
-    { name: 'Venusaur', hp: 80, maxHp: 80, status: null },
-    { name: 'Snorlax', hp: 160, maxHp: 160, status: null },
-    { name: 'Dragonite', hp: 91, maxHp: 91, status: null }
-  ]
+  const team = state.sides[0].bench.length > 0
+    ? [state.sides[0].active, ...state.sides[0].bench]
+    : [state.sides[0].active]
 
   return (
     <div className="screen-root battle-screen">
@@ -188,20 +184,24 @@ export default function BattleScreen() {
             <div className="team-list">
               {team.map((pokemon) => (
                 <div
-                  key={pokemon.name}
-                  className={`team-item ${pokemon.status === 'Active' ? 'active' : ''}`}
+                  key={pokemon.instance.uuid}
+                  className={`team-item ${pokemon === state.sides[0].active ? 'active' : ''}`}
                 >
                   <div className="team-row">
-                    <span className="team-name">{pokemon.name}</span>
-                    {pokemon.status === 'Active' && <span className="team-badge">Active</span>}
+                    <span className="team-name">
+                      {dataService.getSpecies(pokemon.instance.speciesId).name}
+                    </span>
+                    {pokemon === state.sides[0].active && <span className="team-badge">Active</span>}
                   </div>
                   <div className="hp-bar small">
                     <div
                       className="hp-fill"
-                      style={{ width: `${(pokemon.hp / pokemon.maxHp) * 100}%` }}
+                      style={{ width: `${(pokemon.currentHP / calcStats(pokemon.instance.speciesId, pokemon.instance.level).hp) * 100}%` }}
                     />
                   </div>
-                  <div className="hp-text">HP: {pokemon.hp}/{pokemon.maxHp}</div>
+                  <div className="hp-text">
+                    HP: {pokemon.currentHP}/{calcStats(pokemon.instance.speciesId, pokemon.instance.level).hp}
+                  </div>
                 </div>
               ))}
             </div>

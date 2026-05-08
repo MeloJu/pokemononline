@@ -5,10 +5,12 @@ import PokemonSprite from '../../components/PokemonSprite/PokemonSprite'
 import { starters } from '../../data/pokemon'
 import { dataService } from '../../core/data/DataService'
 import { useStarter } from '../../hooks/useStarter'
+import { useTeamStore } from '../../store/teamStore'
 
 export default function StarterScreen() {
   const navigate = useNavigate()
   const { saveStarter } = useStarter()
+  const { setStarter } = useTeamStore()
   const [selected, setSelected] = useState<string | null>(null)
   const starterGroups = useMemo(() => starters, [])
 
@@ -17,6 +19,7 @@ export default function StarterScreen() {
       return
     }
     saveStarter(selected)
+    setStarter(selected)
     navigate('/game/world')
   }
 

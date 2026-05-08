@@ -4,6 +4,7 @@ import { createPokemonInstance } from '../core/pokemon/createPokemonInstance'
 import { dataService } from '../core/data/DataService'
 import type { EncounterResult, TimeOfDay } from '../types/encounters'
 import { useStarter } from './useStarter'
+import { useTeamStore } from '../store/teamStore'
 
 interface BattleMockInput {
   encounter: EncounterResult | null
@@ -13,10 +14,11 @@ interface BattleMockInput {
 
 export function useBattleMock({ encounter, locationId, timeOfDay }: BattleMockInput) {
   const { starterId } = useStarter()
+  const { team } = useTeamStore()
 
   return useMemo(() => {
-    const playerSpeciesId = starterId ?? 'pikachu'
-    const playerActive = createPokemonInstance({ speciesId: playerSpeciesId, level: 10 })
+    const playerActive = team[0]
+      ?? createPokemonInstance({ speciesId: starterId ?? 'pikachu', level: 10 })
     const opponentActive = encounter
       ? createPokemonInstance({ speciesId: encounter.speciesId, level: encounter.level })
       : createPokemonInstance({ speciesId: 'zorua', level: 5 })
@@ -24,7 +26,7 @@ export function useBattleMock({ encounter, locationId, timeOfDay }: BattleMockIn
     const battleState = createBattle({
       player: { id: 'player', name: 'Player' },
       opponent: { id: 'wild', name: 'Wild' },
-      playerTeam: [playerActive],
+      playerTeam: team.length > 0 ? team : [playerActive],
       opponentTeam: [opponentActive]
     })
 
