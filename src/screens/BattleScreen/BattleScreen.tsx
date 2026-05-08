@@ -20,8 +20,6 @@ export default function BattleScreen() {
     locationId: battleState?.locationId ?? null,
     timeOfDay: battleState?.timeOfDay ?? null
   })
-  const moves = useMoves('pikachu', 10)
-  const moveSlots = state.sides[0].active.instance.moves
   const [state, setState] = useState<BattleState>(battle.battleState)
 
   useEffect(() => {
@@ -30,6 +28,8 @@ export default function BattleScreen() {
 
   const playerActive = state.sides[0].active
   const opponentActive = state.sides[1].active
+  const moves = useMoves(playerActive.instance.speciesId, playerActive.instance.level)
+  const moveSlots = playerActive.instance.moves
   const playerMaxHp = useMemo(() => calcStats(playerActive.instance.speciesId, playerActive.instance.level).hp, [playerActive.instance])
   const opponentMaxHp = useMemo(() => calcStats(opponentActive.instance.speciesId, opponentActive.instance.level).hp, [opponentActive.instance])
 

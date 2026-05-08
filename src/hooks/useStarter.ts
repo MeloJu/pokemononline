@@ -17,5 +17,10 @@ export function useStarter() {
     setStarterId(speciesId)
   }
 
-  return { starterId, saveStarter }
+  const clearStarter = () => {
+    window.localStorage.removeItem(STORAGE_KEY)
+    setStarterId(null)
+  }
+
+  return { starterId, saveStarter, clearStarter }
 }
