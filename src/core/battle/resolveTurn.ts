@@ -1,6 +1,7 @@
 import type { BattleAction, BattleEvent, BattleSide, BattleState, Side } from './types'
 import { calcDamage } from './damage'
 import { dataService } from '../data/DataService'
+import { getMoodEffect } from '../pokemon/mood'
 
 function cloneSide(side: BattleSide): BattleSide {
   return {
@@ -84,7 +85,22 @@ function resolveMoveAction(state: BattleState, side: Side, moveIndex: number): B
   const moveName = dataService.getMove(moveSlot.moveId)?.name ?? moveSlot.moveId
   events.push({ type: 'move_used', side, moveName })
 
-  const damage = calcDamage(attacker.instance, defender.instance, moveSlot.moveId)
+  const move = dataService.getMove(moveSlot.moveId)
+  const attackerMood = getMoodEffect(attacker.instance.mood)
+  const defenderMood = getMoodEffect(defender.instance.mood)
+  const accuracy = move?.accuracy === true ? 1 : (move?.accuracy ?? 100) / 100
+  const accuracyRoll = Math.random()
+  const adjustedAccuracy = accuracy * attackerMood.accuracyModifier / defenderMood.evasionModifier
+
+  if (accuracyRoll > adjustedAccuracy) {
+    events.push({ type: 'message', text: 'The move missed.' })
+    return events
+  }
+
+  const critChance = 0.0625 + (attackerMood.critModifier > 1 ? 0.03 : 0)
+  const isCrit = Math.random() < critChance
+
+  const damage = Math.floor(calcDamage(attacker.instance, defender.instance, moveSlot.moveId) * (isCrit ? 1.5 : 1))
   if (damage <= 0) {
     events.push({ type: 'message', text: 'The move had no effect.' })
     return events
