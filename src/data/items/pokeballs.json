@@ -1,0 +1,6 @@
+[
+  { "id": "pokeball", "name": "Poke Ball", "modifier": 1.0 },
+  { "id": "greatball", "name": "Great Ball", "modifier": 1.5 },
+  { "id": "ultraball", "name": "Ultra Ball", "modifier": 2.0 },
+  { "id": "premierball", "name": "Premier Ball", "modifier": 1.0 }
+]

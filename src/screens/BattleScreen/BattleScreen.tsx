@@ -11,6 +11,9 @@ import type { BattleState, BattleAction } from '../../core/battle/types'
 import { dataService } from '../../core/data/DataService'
 import { applyInteraction, getDayStamp } from '../../core/pokemon/interactions'
 import { useTeamStore } from '../../store/teamStore'
+import PokemonSprite from '../../components/PokemonSprite/PokemonSprite'
+import { calculateCapture } from '../../core/pokemon/capture'
+import { getPokeball } from '../../core/data/ItemRepository'
 
 export default function BattleScreen() {
   const navigate = useNavigate()
@@ -54,6 +57,22 @@ export default function BattleScreen() {
     setInteractionLog((prev) => [...prev.slice(-6), result.message])
   }
 
+  const handleThrowBall = (ballId: string) => {
+    const ball = getPokeball(ballId)
+    if (!ball) {
+      return
+    }
+    const result = calculateCapture(
+      opponentActive.instance,
+      opponentActive.currentHP,
+      opponentMaxHp,
+      ball.modifier,
+      1
+    )
+    const successText = result.success ? 'Capture success!' : `Capture failed (${result.shakes} shakes).`
+    setInteractionLog((prev) => [...prev.slice(-6), successText])
+  }
+
   const team = state.sides[0].bench.length > 0
     ? [state.sides[0].active, ...state.sides[0].bench]
     : [state.sides[0].active]
@@ -86,11 +105,22 @@ export default function BattleScreen() {
                 </div>
                 <div className="hp-text">HP: {opponentActive.currentHP}/{opponentMaxHp}</div>
               </div>
-              <div className="battle-sprite" />
+              <div className="battle-sprite">
+                <PokemonSprite
+                  speciesId={opponentActive.instance.speciesId}
+                  size={120}
+                />
+              </div>
             </div>
 
             <div className="battle-player">
-              <div className="battle-sprite" />
+              <div className="battle-sprite">
+                <PokemonSprite
+                  speciesId={playerActive.instance.speciesId}
+                  size={140}
+                  back
+                />
+              </div>
               <div className="battle-info">
                 <div className="battle-info-row">
                   <span className="battle-name">{battle.playerName}</span>
@@ -134,7 +164,9 @@ export default function BattleScreen() {
               <h3>Options</h3>
               <div className="option-list">
                 <Button variant="secondary" className="option-button">Switch</Button>
-                <Button variant="secondary" className="option-button">Bag</Button>
+                <Button variant="secondary" className="option-button" onClick={() => handleThrowBall('pokeball')}>
+                  Throw Ball
+                </Button>
                 <Button variant="secondary" className="option-button">Run</Button>
               </div>
             </Card>
