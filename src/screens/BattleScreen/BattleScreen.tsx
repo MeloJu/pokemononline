@@ -34,6 +34,7 @@ export default function BattleScreen() {
   const moves = useMoves(playerActive.instance.speciesId, playerActive.instance.level)
   const moveSlots = playerActive.instance.moves
   const { interactionDayById, updatePokemon } = useTeamStore()
+  const [interactionLog, setInteractionLog] = useState<string[]>([])
   const playerMaxHp = useMemo(() => calcStats(playerActive.instance.speciesId, playerActive.instance.level).hp, [playerActive.instance])
   const opponentMaxHp = useMemo(() => calcStats(opponentActive.instance.speciesId, opponentActive.instance.level).hp, [opponentActive.instance])
 
@@ -50,6 +51,7 @@ export default function BattleScreen() {
     const result = applyInteraction(playerActive.instance, interaction, { lastInteractionDay: lastDay })
     const dayStamp = result.updated === playerActive.instance ? lastDay : getDayStamp()
     updatePokemon(result.updated, dayStamp)
+    setInteractionLog((prev) => [...prev.slice(-6), result.message])
   }
 
   const team = state.sides[0].bench.length > 0
@@ -196,6 +198,11 @@ export default function BattleScreen() {
                   </div>
                 ))
               )}
+              {interactionLog.map((entry, index) => (
+                <div key={`interaction-${index}`} className="log-row">
+                  {entry}
+                </div>
+              ))}
             </div>
           </Card>
 
