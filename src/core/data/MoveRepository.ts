@@ -65,5 +65,10 @@ function buildEntriesFromLearnset(speciesId: string): LevelUpMoveEntry[] {
 
 export function getActiveMoves(speciesId: string, level: number, limit = 4): string[] {
   const learned = getLevelUpMoves(speciesId, level)
-  return learned.slice(-limit)
+  if (learned.length > 0) {
+    return learned.slice(-limit)
+  }
+
+  const fallback = ['tackle', 'growl', 'scratch', 'leer']
+  return fallback.filter((moveId) => Boolean(dataService.getMove(moveId))).slice(0, limit)
 }
