@@ -1,0 +1,47 @@
+[
+  {
+    "gen": 1,
+    "label": "Gen 1",
+    "starters": ["bulbasaur", "charmander", "squirtle"]
+  },
+  {
+    "gen": 2,
+    "label": "Gen 2",
+    "starters": ["chikorita", "cyndaquil", "totodile"]
+  },
+  {
+    "gen": 3,
+    "label": "Gen 3",
+    "starters": ["treecko", "torchic", "mudkip"]
+  },
+  {
+    "gen": 4,
+    "label": "Gen 4",
+    "starters": ["turtwig", "chimchar", "piplup"]
+  },
+  {
+    "gen": 5,
+    "label": "Gen 5",
+    "starters": ["snivy", "tepig", "oshawott"]
+  },
+  {
+    "gen": 6,
+    "label": "Gen 6",
+    "starters": ["chespin", "fennekin", "froakie"]
+  },
+  {
+    "gen": 7,
+    "label": "Gen 7",
+    "starters": ["rowlet", "litten", "popplio"]
+  },
+  {
+    "gen": 8,
+    "label": "Gen 8",
+    "starters": ["grookey", "scorbunny", "sobble"]
+  },
+  {
+    "gen": 9,
+    "label": "Gen 9",
+    "starters": ["sprigatito", "fuecoco", "quaxly"]
+  }
+]
