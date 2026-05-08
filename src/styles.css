@@ -881,6 +881,12 @@ p {
   background: rgba(74, 158, 255, 0.1);
 }
 
+.move-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  background: rgba(255, 255, 255, 0.5);
+}
+
 .move-name {
   font-weight: 600;
   font-size: 14px;

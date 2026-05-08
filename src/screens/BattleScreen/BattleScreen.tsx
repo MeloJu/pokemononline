@@ -21,6 +21,7 @@ export default function BattleScreen() {
     timeOfDay: battleState?.timeOfDay ?? null
   })
   const moves = useMoves('pikachu', 10)
+  const moveSlots = state.sides[0].active.instance.moves
   const [state, setState] = useState<BattleState>(battle.battleState)
 
   useEffect(() => {
@@ -99,15 +100,25 @@ export default function BattleScreen() {
             <Card className="battle-panel">
               <h3>Attack</h3>
               <div className="move-grid">
-                {moves.map((move) => (
-                  <button key={move.id} className="move-button" onClick={() => handleMove(moves.indexOf(move))}>
+                {moves.map((move, index) => {
+                  const slot = moveSlots[index]
+                  const ppText = slot ? `${slot.ppCurrent}/${slot.ppMax}` : '--'
+                  const isDisabled = !slot || slot.ppCurrent <= 0
+                  return (
+                    <button
+                      key={move.id}
+                      className="move-button"
+                      onClick={() => handleMove(index)}
+                      disabled={isDisabled}
+                    >
                     <div className="move-name">{move.name}</div>
                     <div className="move-meta">
                       <span>{move.type}</span>
-                      <span>{move.pp}</span>
+                      <span>{ppText}</span>
                     </div>
                   </button>
-                ))}
+                  )
+                })}
               </div>
             </Card>
 
