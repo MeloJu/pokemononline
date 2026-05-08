@@ -1,9 +1,13 @@
+import { useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { Button } from '../../components/Button/Button'
 import { Card } from '../../components/Card/Card'
 import { useMoves } from '../../hooks/useMoves'
 import type { EncounterResult, TimeOfDay } from '../../types/encounters'
 import { useBattleMock } from '../../hooks/useBattleMock'
+import { resolveTurn } from '../../core/battle/resolveTurn'
+import { calcStats } from '../../core/pokemon/stats'
+import type { BattleState, BattleAction } from '../../core/battle/types'
 
 export default function BattleScreen() {
   const navigate = useNavigate()
@@ -17,6 +21,24 @@ export default function BattleScreen() {
     timeOfDay: battleState?.timeOfDay ?? null
   })
   const moves = useMoves('pikachu', 10)
+  const [state, setState] = useState<BattleState>(battle.battleState)
+
+  useEffect(() => {
+    setState(battle.battleState)
+  }, [battle.battleState])
+
+  const playerActive = state.sides[0].active
+  const opponentActive = state.sides[1].active
+  const playerMaxHp = useMemo(() => calcStats(playerActive.instance.speciesId, playerActive.instance.level).hp, [playerActive.instance])
+  const opponentMaxHp = useMemo(() => calcStats(opponentActive.instance.speciesId, opponentActive.instance.level).hp, [opponentActive.instance])
+
+  const handleMove = (index: number) => {
+    const moveIndex = Math.min(Math.max(index, 0), 3) as 0 | 1 | 2 | 3
+    const playerAction: BattleAction = { type: 'move', moveIndex, mega: false }
+    const opponentAction: BattleAction = { type: 'move', moveIndex: 0, mega: false }
+    const result = resolveTurn(state, playerAction, opponentAction)
+    setState(result.newState)
+  }
 
   const team = [
     { name: 'Pikachu', hp: 35, maxHp: 35, status: 'Active' },
@@ -48,12 +70,12 @@ export default function BattleScreen() {
               <div className="battle-info">
                 <div className="battle-info-row">
                   <span className="battle-name">{battle.opponentName}</span>
-                  <span className="battle-level">Lv. {battle.battleState.sides[1].active.instance.level}</span>
+                  <span className="battle-level">Lv. {opponentActive.instance.level}</span>
                 </div>
                 <div className="hp-bar">
-                  <div className="hp-fill" style={{ width: '100%' }} />
+                  <div className="hp-fill" style={{ width: `${(opponentActive.currentHP / opponentMaxHp) * 100}%` }} />
                 </div>
-                <div className="hp-text">HP: --/--</div>
+                <div className="hp-text">HP: {opponentActive.currentHP}/{opponentMaxHp}</div>
               </div>
               <div className="battle-sprite" />
             </div>
@@ -63,12 +85,12 @@ export default function BattleScreen() {
               <div className="battle-info">
                 <div className="battle-info-row">
                   <span className="battle-name">{battle.playerName}</span>
-                  <span className="battle-level">Lv. {battle.battleState.sides[0].active.instance.level}</span>
+                  <span className="battle-level">Lv. {playerActive.instance.level}</span>
                 </div>
                 <div className="hp-bar">
-                  <div className="hp-fill" style={{ width: '100%' }} />
+                  <div className="hp-fill" style={{ width: `${(playerActive.currentHP / playerMaxHp) * 100}%` }} />
                 </div>
-                <div className="hp-text">HP: --/--</div>
+                <div className="hp-text">HP: {playerActive.currentHP}/{playerMaxHp}</div>
               </div>
             </div>
           </Card>
@@ -78,7 +100,7 @@ export default function BattleScreen() {
               <h3>Attack</h3>
               <div className="move-grid">
                 {moves.map((move) => (
-                  <button key={move.id} className="move-button">
+                  <button key={move.id} className="move-button" onClick={() => handleMove(moves.indexOf(move))}>
                     <div className="move-name">{move.name}</div>
                     <div className="move-meta">
                       <span>{move.type}</span>
@@ -121,6 +143,24 @@ export default function BattleScreen() {
                 <span>Rarity:</span>
                 <span>{battleState?.encounter?.isRare ? 'Rare' : 'Common'}</span>
               </div>
+            </div>
+          </Card>
+
+          <Card className="battle-panel">
+            <h3>Battle Log</h3>
+            <div className="battle-log">
+              {state.log.length === 0 ? (
+                <p className="muted-text">No events yet.</p>
+              ) : (
+                state.log.slice(-8).map((event, index) => (
+                  <div key={`${event.type}-${index}`} className="log-row">
+                    {event.type === 'move_used' && `Move used: ${event.moveName}`}
+                    {event.type === 'damage' && `Damage: ${event.amount}`}
+                    {event.type === 'faint' && `Fainted: ${event.side}`}
+                    {event.type === 'message' && event.text}
+                  </div>
+                ))
+              )}
             </div>
           </Card>
 

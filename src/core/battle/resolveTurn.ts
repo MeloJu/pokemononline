@@ -1,5 +1,6 @@
 import type { BattleAction, BattleEvent, BattleSide, BattleState, Side } from './types'
 import { calcDamage } from './damage'
+import { dataService } from '../data/DataService'
 
 function cloneSide(side: BattleSide): BattleSide {
   return {
@@ -80,6 +81,8 @@ function resolveMoveAction(state: BattleState, side: Side, moveIndex: number): B
   }
 
   moveSlot.ppCurrent = Math.max(0, moveSlot.ppCurrent - 1)
+  const moveName = dataService.getMove(moveSlot.moveId)?.name ?? moveSlot.moveId
+  events.push({ type: 'move_used', side, moveName })
 
   const damage = calcDamage(attacker.instance, defender.instance, moveSlot.moveId)
   if (damage <= 0) {
