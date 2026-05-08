@@ -143,6 +143,14 @@ export default function BattleScreen() {
                 <span>Rarity:</span>
                 <span>{battleState?.encounter?.isRare ? 'Rare' : 'Common'}</span>
               </div>
+              <div className="info-row">
+                <span>Mood:</span>
+                <span className="mood-pill">{playerActive.instance.mood.replace('_', ' ')}</span>
+              </div>
+              <div className="info-row">
+                <span>Happiness:</span>
+                <span>{playerActive.instance.happiness}</span>
+              </div>
             </div>
           </Card>
 
