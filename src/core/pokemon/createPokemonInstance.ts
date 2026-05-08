@@ -1,6 +1,7 @@
 import { getActiveMoves } from '../data/MoveRepository'
 import { dataService } from '../data/DataService'
 import type { PokemonInstance } from '../types/pokemon'
+import { getMood } from './mood'
 
 interface CreatePokemonParams {
   speciesId: string
@@ -27,11 +28,15 @@ export function createPokemonInstance({ speciesId, level, isShiny = false }: Cre
     }
   })
 
+  const happiness = 100
+
   return {
     uuid: createUuid(),
     speciesId,
     level,
     moves,
-    isShiny
+    isShiny,
+    happiness,
+    mood: getMood(happiness)
   }
 }

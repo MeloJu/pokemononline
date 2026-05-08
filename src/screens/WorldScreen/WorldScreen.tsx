@@ -6,6 +6,7 @@ import { Badge } from '../../components/Badge/Badge'
 import { locations, regions } from '../../data/world'
 import { pickEncounter } from '../../core/data/EncounterRepository'
 import type { EncounterResult, TimeOfDay } from '../../types/encounters'
+import { getTimeOfDay } from '../../core/time/gameClock'
 
 export default function WorldScreen() {
   const navigate = useNavigate()
@@ -14,10 +15,7 @@ export default function WorldScreen() {
   const defaultLocation = regionLocations.find((location) => location.type !== 'city' && location.isUnlocked)
   const [selectedLocationId, setSelectedLocationId] = useState(defaultLocation?.id ?? '')
   const [encounter, setEncounter] = useState<EncounterResult | null>(null)
-  const timeOfDay = useMemo<TimeOfDay>(() => {
-    const hour = new Date().getHours()
-    return hour >= 6 && hour < 18 ? 'day' : 'night'
-  }, [])
+  const timeOfDay = useMemo<TimeOfDay>(() => getTimeOfDay(), [])
   const selectedLocation = regionLocations.find((location) => location.id === selectedLocationId)
 
   const rollEncounter = () => {
