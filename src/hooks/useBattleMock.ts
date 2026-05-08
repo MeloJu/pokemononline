@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { createBattle } from '../core/battle/createBattle'
 import { createPokemonInstance } from '../core/pokemon/createPokemonInstance'
 import { dataService } from '../core/data/DataService'
@@ -14,7 +14,13 @@ interface BattleMockInput {
 
 export function useBattleMock({ encounter, locationId, timeOfDay }: BattleMockInput) {
   const { starterId } = useStarter()
-  const { team } = useTeamStore()
+  const { team, setStarter } = useTeamStore()
+
+  useEffect(() => {
+    if (starterId && team.length === 0) {
+      setStarter(starterId)
+    }
+  }, [starterId, setStarter, team.length])
 
   return useMemo(() => {
     const playerActive = team[0]
