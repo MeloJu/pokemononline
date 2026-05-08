@@ -12,11 +12,15 @@ interface TeamState {
 function loadTeam(): TeamState {
   const raw = window.localStorage.getItem(STORAGE_KEY)
   if (!raw) {
-    return { team: [] }
+    return { team: [], interactionDayById: {} }
   }
 
   try {
-    return JSON.parse(raw) as TeamState
+    const parsed = JSON.parse(raw) as Partial<TeamState>
+    return {
+      team: parsed.team ?? [],
+      interactionDayById: parsed.interactionDayById ?? {}
+    }
   } catch {
     return { team: [], interactionDayById: {} }
   }
