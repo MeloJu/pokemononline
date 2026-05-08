@@ -46,5 +46,5 @@ export function useBattleMock({ encounter, locationId, timeOfDay }: BattleMockIn
       locationId,
       timeOfDay
     }
-  }, [encounter, locationId, timeOfDay])
+  }, [encounter, locationId, timeOfDay, starterId, team])
 }
