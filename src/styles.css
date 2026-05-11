@@ -825,6 +825,9 @@ p {
   background: linear-gradient(135deg, var(--muted), rgba(255, 255, 255, 0.6));
   border: 2px solid rgba(255, 255, 255, 0.7);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .hp-bar {

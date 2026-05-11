@@ -1,5 +1,5 @@
 import type { BattleAction, BattleEvent, BattleSide, BattleState, Side } from './types'
-import { calcDamage } from './damage'
+import { calcDamage, getEffectivenessLabel, getTypeEffectiveness } from './damage'
 import { dataService } from '../data/DataService'
 import { getMoodEffect } from '../pokemon/mood'
 
@@ -100,6 +100,7 @@ function resolveMoveAction(state: BattleState, side: Side, moveIndex: number): B
   const critChance = 0.0625 + (attackerMood.critModifier > 1 ? 0.03 : 0)
   const isCrit = Math.random() < critChance
 
+  const effectiveness = getTypeEffectiveness(defender.instance, move?.type ?? '')
   const damage = Math.floor(calcDamage(attacker.instance, defender.instance, moveSlot.moveId) * (isCrit ? 1.5 : 1))
   if (damage <= 0) {
     events.push({ type: 'message', text: 'The move had no effect.' })
@@ -107,7 +108,15 @@ function resolveMoveAction(state: BattleState, side: Side, moveIndex: number): B
   }
 
   defender.currentHP = Math.max(0, defender.currentHP - damage)
-  events.push({ type: 'damage', side: defenderIndex === 0 ? 'player' : 'opponent', amount: damage, effectiveness: 'neutral' })
+  events.push({ type: 'damage', side: defenderIndex === 0 ? 'player' : 'opponent', amount: damage, effectiveness: getEffectivenessLabel(effectiveness) })
+  if (effectiveness >= 2) {
+    events.push({ type: 'message', text: 'It was super effective!' })
+  } else if (effectiveness > 0 && effectiveness < 1) {
+    events.push({ type: 'message', text: 'It was not very effective.' })
+  }
+  if (isCrit) {
+    events.push({ type: 'message', text: 'A critical hit!' })
+  }
 
   if (defender.currentHP === 0) {
     events.push({ type: 'faint', side: defenderIndex === 0 ? 'player' : 'opponent' })

@@ -22,3 +22,10 @@ npm-debug.log*
 
 # Coverage
 coverage/
+
+# Docs (keep root README)
+*.md
+!README.md
+
+# Sprites
+/public/assets/sprites/

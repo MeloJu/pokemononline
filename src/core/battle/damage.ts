@@ -1,6 +1,7 @@
 import { dataService } from '../data/DataService'
 import { calcStats } from '../pokemon/stats'
 import type { PokemonInstance } from '../types/pokemon'
+import type { BattleEvent } from './types'
 
 export function calcDamage(attacker: PokemonInstance, defender: PokemonInstance, moveId: string): number {
   const move = dataService.getMove(moveId)
@@ -45,4 +46,11 @@ function getTypeEffectiveness(defender: PokemonInstance, moveType: string): numb
   }
 
   return multiplier
+}
+
+export function getEffectivenessLabel(multiplier: number): BattleEvent['effectiveness'] {
+  if (multiplier === 0) return 'immune'
+  if (multiplier >= 2) return 'super'
+  if (multiplier > 0 && multiplier < 1) return 'not_very'
+  return 'neutral'
 }
